@@ -301,6 +301,8 @@ video, #vorschau-bild {
   font-size: 0.875rem;
 }
 
+#lightbox[hidden] { display: none !important; }
+
 /* ── Lightbox ── */
 #lightbox {
   position: fixed;
