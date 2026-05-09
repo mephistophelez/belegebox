@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BelegBox">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>BelegBox</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>Beleg<span class="accent">Box</span></h1>
+    <span id="anzahl-header"></span>
+  </header>
+
+  <!-- Einmaliger Datenschutz-Hinweis -->
+  <div id="datenschutz" class="hinweis-box">
+    <p><strong>100 % lokal:</strong> Alle Belege werden nur in deinem Browser gespeichert (IndexedDB). Kein Server, kein Cloud, kein Tracking.</p>
+    <button onclick="this.parentElement.hidden=true" aria-label="Schließen">✕</button>
+  </div>
+
+  <main id="hauptbereich">
+
+    <!-- Beleg hinzufügen -->
+    <section class="section-add">
+      <div class="btn-gruppe">
+        <button id="btn-kamera" class="btn-primaer">📷 Kamera</button>
+        <label class="btn-sekundaer" for="datei-input">📂 Datei</label>
+        <input type="file" id="datei-input" accept="image/*">
+      </div>
+
+      <!-- Kamera-Livebild -->
+      <div id="kamera-bereich" hidden>
+        <video id="kamera-video" autoplay playsinline muted></video>
+        <div class="btn-gruppe centered">
+          <button id="btn-aufnahme" class="btn-primaer">📸 Aufnehmen</button>
+          <button id="btn-kamera-stop" class="btn-ghost">✕ Abbrechen</button>
+        </div>
+      </div>
+
+      <!-- Vorschau vor dem Speichern -->
+      <div id="vorschau-bereich" hidden>
+        <img id="vorschau-bild" alt="Vorschau">
+        <div class="btn-gruppe centered">
+          <button id="btn-speichern" class="btn-primaer">💾 Speichern &amp; OCR</button>
+          <button id="btn-verwerfen" class="btn-ghost">✕ Verwerfen</button>
+        </div>
+      </div>
+
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Suche und Liste -->
+    <section class="section-list">
+      <div class="list-header">
+        <h2>Belege <span id="anzahl"></span></h2>
+        <button id="btn-export" class="btn-ghost-sm" title="Als JSON exportieren">⬇ Export</button>
+      </div>
+      <input type="search" id="suche" placeholder="Suchen…" aria-label="Belege durchsuchen">
+      <div id="belege-liste" role="list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Canvas für Bildverarbeitung (unsichtbar) -->
+<canvas id="canvas" hidden></canvas>
+
+<!-- Lightbox -->
+<div id="lightbox" hidden>
+  <div id="lightbox-bg"></div>
+  <img id="lightbox-img" alt="Beleg groß">
+  <button id="lightbox-close">✕</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+        integrity="sha384-rRoXxn2yHlrZYB587Ki9RO1tONhLdM6XfORg7Rw4uwH4/Fh/5nP7IUX91bkaKUgs"
+        crossorigin="anonymous"></script>
+<script src="ocr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
