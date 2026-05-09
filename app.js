@@ -301,12 +301,12 @@ function erstelleKarte(beleg) {
 // ──────────────── Lightbox ────────────────
 function lightboxOeffnen(src) {
   $('lightbox-img').src = src;
-  $('lightbox').hidden  = false;
+  $('lightbox').classList.add('offen');
   document.body.style.overflow = 'hidden';
 }
 
 function lightboxSchliessen() {
-  $('lightbox').hidden  = true;
+  $('lightbox').classList.remove('offen');
   $('lightbox-img').src = '';
   document.body.style.overflow = '';
 }

@@ -301,17 +301,19 @@ video, #vorschau-bild {
   font-size: 0.875rem;
 }
 
-#lightbox[hidden] { display: none !important; }
-
 /* ── Lightbox ── */
 #lightbox {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+#lightbox.offen {
+  display: flex;
 }
 
 #lightbox-bg {
